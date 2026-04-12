@@ -26,7 +26,7 @@ public class MusicaController {
     }
 
     @PostMapping
-    public Musica salvar(@RequestBody Musica musica) {
+    public Musica salvar(@RequestBody @Valid Musica musica) {
         return service.salvar(musica);
     }
 
@@ -41,7 +41,7 @@ public class MusicaController {
     }
 
     @GetMapping("/buscar")
-    public List<Musica> buscarPorNome(String nome) {
+    public List<Musica> buscarPorNome(@RequestParam String nome) {
         return service.buscarPorNome(nome);
     }
 
